@@ -1,3 +1,9 @@
+def test_amount_needed_for_missing_game(client):
+    r = client.get("api/games/9999999/items/775/amountNeededFor?ingredient=130")
+
+    assert r.status_code == 404
+    assert r.json == {"error": "Game not found or failed to load data"}
+
 def test_amount_needed_for_success(client):
     """GET amountNeededFor returns correct result. (product: Crafting Table, ingredient: Planks)"""
 
@@ -8,10 +14,10 @@ def test_amount_needed_for_success(client):
     assert isinstance(r.json, dict)
 
     assert "ingredient" in r.json
-    assert "amount needed" in r.json
+    assert "amount_needed" in r.json
 
     assert r.json["ingredient"] == "Planks"
-    assert r.json["amount needed"] == 4.0
+    assert r.json["amount_needed"] == 4.0
 
 def test_amount_needed_for_success_rec_true(client):
     """GET amountNeededFor returns correct result for recursive=True. (product: Iron Pickaxe, ingredient: Logs)"""
@@ -22,10 +28,10 @@ def test_amount_needed_for_success_rec_true(client):
     assert isinstance(r.json, dict)
 
     assert "ingredient" in r.json
-    assert "amount needed" in r.json
+    assert "amount_needed" in r.json
 
     assert r.json["ingredient"] == "Logs"
-    assert r.json["amount needed"] == 0.25
+    assert r.json["amount_needed"] == 0.25
 
 def test_amount_needed_for_success_rec_false(client):
     """GET amountNeededFor returns correct result for recursive=False. (product: Iron Pickaxe, ingredient: Logs)"""
@@ -36,10 +42,10 @@ def test_amount_needed_for_success_rec_false(client):
     assert isinstance(r.json, dict)
 
     assert "ingredient" in r.json
-    assert "amount needed" in r.json
+    assert "amount_needed" in r.json
 
     assert r.json["ingredient"] == "Logs"
-    assert r.json["amount needed"] == None
+    assert r.json["amount_needed"] == None
 
 def test_amount_needed_for_success_no_connection(client):
     """GET amountNeededFor returns None when two items have no connection. (product: Enchanting Table, ingredient: Cookie)"""
@@ -50,10 +56,10 @@ def test_amount_needed_for_success_no_connection(client):
     assert isinstance(r.json, dict)
 
     assert "ingredient" in r.json
-    assert "amount needed" in r.json
+    assert "amount_needed" in r.json
 
     assert r.json["ingredient"] == "Cookie"
-    assert r.json["amount needed"] == None
+    assert r.json["amount_needed"] == None
 
 
 def test_amount_needed_for_missing_ingredient(client):

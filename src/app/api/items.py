@@ -73,3 +73,30 @@ def amount_craftable_for_item(game_id: int, item_id: int):
         return jsonify({"error": "Item not found"}), 404
 
     return jsonify(result)
+
+@bp.route('/games/<int:game_id>/items/<int:item_id>/amountNeededFor', methods=['GET'])
+def amount_needed_for_item(game_id: int, item_id: int):
+
+    game_data = GameService.load_game_data(game_id)
+    if not game_data:
+        return jsonify({"error": "Game not found or failed to load data"}), 404
+
+    ingredient = request.args.get("ingredient")
+    recursive = request.args.get("recursive", "false").lower() == "true"
+
+    if not ingredient:
+        return jsonify({"error": "No ingredient provided try amountNeededFor?ingredient=<int:item_id>&recursive={true/false}"}), 400
+
+    ingredient = int(ingredient)
+
+    result = CraftingService.calculate_amount_needed_for(
+        game_data=game_data,
+        item_ingredient_id=ingredient,
+        item_product_id=item_id,
+        recursive=recursive
+    )
+
+    if result is None:
+        return jsonify({"error": "Item not found"}), 404
+
+    return jsonify(result)

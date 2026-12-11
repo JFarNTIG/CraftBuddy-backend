@@ -49,3 +49,14 @@ class CraftingService:
 
         amount = crafterlib.craftutils.get_amount_craftable_with(game_data=game_data, ingredients=inventory, product=item.name, recursive=recursive)
         return { "item": item.name, "amount craftable": amount}
+
+    @staticmethod
+    def calculate_amount_needed_for(game_data: crafterlib.GameCraftingData, item_ingredient_id: int, item_product_id: int, recursive: bool) -> Optional[Dict]:
+        item_ingredient = game_data.get_item_by_id(item_ingredient_id)
+        item_product = game_data.get_item_by_id(item_product_id)
+        
+        if not item_ingredient or not item_product:
+            return None
+
+        amount = crafterlib.craftutils.get_amount_needed_for(game_data=game_data, ingredient=item_ingredient.name, product=item_product.name, recursive=recursive)
+        return { "ingredient": item_ingredient.name, "amount_needed": amount}
